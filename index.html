@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Breeze | Light Blue Calculator</title>
+    <title>Aqua Float | Soft Blue Calculator</title>
 <style>
     * {
         margin: 0;
@@ -12,191 +12,202 @@
     }
 
     body {
-        background: linear-gradient(135deg, #cfe9ff 0%, #b0d4f0 100%);
+        background: linear-gradient(145deg, #c5e0f4 0%, #a8cce6 100%);
         min-height: 100vh;
         display: flex;
         justify-content: center;
         align-items: center;
-        font-family: 'Poppins', 'Segoe UI', 'Inter', sans-serif;
+        font-family: 'Nunito', 'Segoe UI', 'Quicksand', system-ui, sans-serif;
         padding: 1.5rem;
     }
 
-    /* light, fresh calculator card */
+    /* floating, pill-shaped calculator — different shape! */
     .calculator {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 2.5rem;
-        padding: 1.6rem;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 3.5rem;
+        padding: 1.8rem 1.6rem;
         width: 100%;
-        max-width: 380px;
-        box-shadow: 0 20px 35px rgba(0, 100, 150, 0.15), 0 2px 8px rgba(0, 0, 0, 0.02);
-        backdrop-filter: blur(2px);
-        border: 1px solid rgba(100, 180, 230, 0.3);
-        transition: all 0.2s;
+        max-width: 390px;
+        box-shadow: 0 30px 40px -15px rgba(30, 100, 140, 0.25), 
+                    0 8px 20px rgba(0, 0, 0, 0.05),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(100, 180, 230, 0.4);
+        transition: all 0.25s ease;
     }
 
-    /* soft blue display */
+    /* soft, pill-shaped display */
     .display {
-        background: #eef6ff;
-        border-radius: 1.8rem;
-        padding: 1.2rem 1.5rem;
-        margin-bottom: 1.8rem;
+        background: #eef5fc;
+        border-radius: 2.5rem;
+        padding: 1.3rem 1.6rem;
+        margin-bottom: 2rem;
         text-align: right;
-        box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(100, 150, 200, 0.08);
-        border: 1px solid rgba(80, 160, 220, 0.2);
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02), 0 4px 10px rgba(60, 130, 180, 0.08);
+        border: 1px solid rgba(80, 170, 230, 0.25);
     }
 
     .previous-operand {
-        min-height: 1.6rem;
-        font-size: 0.8rem;
-        color: #5b8ab5;
-        letter-spacing: 0.3px;
-        font-weight: 450;
-        margin-bottom: 0.4rem;
-        font-family: monospace;
+        min-height: 1.8rem;
+        font-size: 0.85rem;
+        color: #6a9ec2;
+        letter-spacing: 0.4px;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        font-family: 'Nunito', monospace;
     }
 
     .current-operand {
-        font-size: 2.3rem;
-        font-weight: 600;
-        color: #1e5a88;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1e6a9e;
         line-height: 1.2;
         overflow-x: auto;
         white-space: pre-wrap;
-        font-family: 'Poppins', monospace;
-        letter-spacing: -0.3px;
+        font-family: 'Nunito', 'Poppins', monospace;
+        letter-spacing: -0.5px;
     }
 
-    /* buttons grid */
+    /* unique: all buttons are pill-shaped (border-radius 2rem) */
     .buttons {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 0.75rem;
+        gap: 0.85rem;
     }
 
-    /* button base — light, fresh */
+    /* pill-shaped buttons everywhere! */
     .btn {
         border: none;
-        border-radius: 1.4rem;
-        font-size: 1.25rem;
-        font-weight: 550;
-        padding: 0.85rem 0;
+        border-radius: 2rem;
+        font-size: 1.3rem;
+        font-weight: 600;
+        padding: 0.9rem 0;
         cursor: pointer;
-        transition: all 0.12s ease;
-        font-family: 'Poppins', 'Inter', sans-serif;
+        transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        font-family: 'Nunito', 'Inter', sans-serif;
         background: #ffffff;
-        color: #2c6e9e;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(80, 150, 200, 0.1);
+        color: #2d7ab3;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(70, 160, 210, 0.12);
     }
 
+    /* press effect - squish */
     .btn:active {
-        transform: scale(0.96);
-        background: #e3f0ff;
+        transform: scale(0.94);
+        background: #e4f0fe;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
 
-    /* number buttons — white with subtle blue */
+    /* number buttons - white */
     .btn-number {
         background: #ffffff;
-        color: #2a6b96;
-        font-weight: 500;
-    }
-
-    /* operators — light sky blue */
-    .btn-operator {
-        background: #d9efff;
-        color: #2080c0;
+        color: #2a70a0;
         font-weight: 600;
-        font-size: 1.35rem;
     }
 
-    /* equals — soft teal */
+    /* operators - light ocean blue */
+    .btn-operator {
+        background: #d4ebff;
+        color: #1f7eb6;
+        font-weight: 700;
+        font-size: 1.45rem;
+    }
+
+    /* equals - deeper blue accent */
     .btn-equals {
-        background: #b8e2f2;
-        color: #1c6e8f;
-        font-weight: 650;
-        font-size: 1.3rem;
+        background: #b8def5;
+        color: #13638c;
+        font-weight: 800;
+        font-size: 1.45rem;
+        box-shadow: 0 4px 10px rgba(0, 110, 150, 0.15);
     }
 
-    /* clear buttons — soft coral/peach */
+    /* clear buttons - soft peach/blue mix */
     .btn-clear {
-        background: #ffe0d4;
-        color: #c2745a;
-        font-weight: 560;
+        background: #ffeadf;
+        color: #bd7a5c;
+        font-weight: 650;
     }
 
     .btn-clear-entry {
-        background: #eef2f8;
-        color: #6a8eb0;
+        background: #eef3fc;
+        color: #6b9ec9;
     }
 
-    /* special (%, ±, .) — very light blue */
+    /* special buttons - cloud blue */
     .btn-special {
-        background: #f0f6fd;
-        color: #4f8bbf;
+        background: #f0f7ff;
+        color: #518fc0;
     }
 
     /* responsive */
-    @media (max-width: 460px) {
+    @media (max-width: 450px) {
         .calculator {
-            padding: 1.2rem;
-            max-width: 330px;
+            padding: 1.3rem;
+            max-width: 340px;
+            border-radius: 2.8rem;
         }
         .btn {
             font-size: 1.1rem;
-            padding: 0.7rem 0;
-            border-radius: 1.2rem;
+            padding: 0.75rem 0;
+            border-radius: 1.6rem;
         }
         .current-operand {
-            font-size: 1.9rem;
+            font-size: 2rem;
         }
         .buttons {
-            gap: 0.6rem;
+            gap: 0.7rem;
+        }
+        .display {
+            padding: 1rem 1.3rem;
         }
     }
 
+    /* hover lift effect */
     @media (hover: hover) {
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 100, 130, 0.12);
+        }
         .btn-number:hover {
-            background: #f5faff;
-            transform: translateY(-1px);
+            background: #fafeff;
         }
         .btn-operator:hover {
-            background: #cce4ff;
+            background: #c8e2ff;
         }
         .btn-equals:hover {
-            background: #a4d6ec;
-        }
-        .btn-clear:hover {
-            background: #ffd5c4;
+            background: #a8d2ee;
         }
     }
 
     .btn:focus-visible {
-        outline: 2px solid #6db3e0;
+        outline: 2px solid #6cb0df;
         outline-offset: 2px;
     }
 
     footer {
         text-align: center;
-        margin-top: 1.2rem;
-        font-size: 0.65rem;
-        color: #7da5c4;
+        margin-top: 1.4rem;
+        font-size: 0.68rem;
+        color: #7dabcc;
         font-family: monospace;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.6px;
+        font-weight: 500;
     }
 
     .style-badge {
         text-align: center;
-        margin-bottom: 0.8rem;
-        font-size: 0.7rem;
-        color: #6ba0c4;
-        letter-spacing: 1.5px;
-        font-weight: 500;
+        margin-bottom: 0.9rem;
+        font-size: 0.72rem;
+        color: #6ca3ca;
+        letter-spacing: 2px;
+        font-weight: 600;
+        text-transform: uppercase;
     }
 </style>
 </head>
 <body>
 
 <div class="calculator">
-    <div class="style-badge">✦ BREEZE BLUE ✦</div>
+    <div class="style-badge">◌ FLOAT • BLUE ◌</div>
     <div class="display">
         <div class="previous-operand" id="previousOperand"></div>
         <div class="current-operand" id="currentOperand">0</div>
@@ -227,11 +238,11 @@
         <button class="btn btn-special" data-action="sign">±</button>
         <button class="btn btn-equals" data-action="equals">=</button>
     </div>
-    <footer>light · fresh · blue</footer>
+    <footer>pill style · soft floating</footer>
 </div>
 
 <script>
-    // ---------- CLEAN CALCULATOR LOGIC (same reliable engine) ----------
+    // ---------- RELIABLE CALCULATOR ENGINE (same robust core) ----------
     let currentOperand = '0';
     let previousOperand = '';
     let operation = null;
